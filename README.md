@@ -64,7 +64,7 @@ HexBounty supports user-configured models and prompts. Provider limits, permissi
 
 ## Collaboration
 
-[jaishree-1](https://github.com/jaishree-1) is credited for work improving product functionality and results, as requested by the project owner.
+[***Jai Shree***](https://github.com/jaishree-1) is credited for work improving product functionality and results, as requested by the project owner.
 
 ## License and attribution
 
