@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/gobuster",
+  "arguments": [
+    "--version"
+  ],
+  "category": "Web security"
+}

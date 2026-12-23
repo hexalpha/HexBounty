@@ -1,0 +1,5 @@
+# Controlled runtime overlay: reuse the verified candidate's existing tools/configuration.
+ARG BASE_IMAGE=hexbounty-app:local
+FROM ${BASE_IMAGE}
+COPY --chown=100:101 hexbounty /opt/hexbounty/bin/hexbounty
+COPY --chown=100:101 fe/ /opt/hexbounty/fe/

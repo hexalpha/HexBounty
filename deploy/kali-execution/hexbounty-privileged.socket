@@ -1,0 +1,13 @@
+[Unit]
+Description=HexBounty operator-owned privileged capability socket
+After=systemd-tmpfiles-setup.service
+[Socket]
+ListenStream=/run/hexbounty-privileged/broker.sock
+SocketUser=hex
+SocketGroup=hex
+SocketMode=0600
+DirectoryMode=0750
+RemoveOnStop=yes
+Service=hexbounty-privileged.service
+[Install]
+WantedBy=sockets.target

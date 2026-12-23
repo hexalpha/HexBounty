@@ -1,0 +1,3 @@
+# Preserve the accepted backend; refresh only tested candidate frontend assets.
+FROM local/hexbounty-candidate:phase62
+COPY --chown=100:101 fe/ /opt/hexbounty/fe/

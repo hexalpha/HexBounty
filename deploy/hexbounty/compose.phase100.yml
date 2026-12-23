@@ -1,0 +1,5 @@
+services:
+  app:
+    image: local/hexbounty-candidate:phase100
+    environment:
+      HEXB_OPERATOR_MCP_TOKEN_FILE: /run/hexbounty-kali-client/operator.token

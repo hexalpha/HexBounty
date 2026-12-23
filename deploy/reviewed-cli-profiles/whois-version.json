@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/whois",
+  "arguments": [
+    "--version"
+  ],
+  "category": "DNS"
+}

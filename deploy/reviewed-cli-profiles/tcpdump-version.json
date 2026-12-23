@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/tcpdump",
+  "arguments": [
+    "--version"
+  ],
+  "category": "Traffic analysis"
+}

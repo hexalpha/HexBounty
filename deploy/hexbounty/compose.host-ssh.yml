@@ -1,0 +1,36 @@
+name: hexbounty
+
+services:
+  app:
+    environment:
+      HEXB_TERMINAL_BACKEND: host-ssh
+      HEXB_HOST_TERMINAL_COMMAND_POLICY: ${HEXB_HOST_TERMINAL_COMMAND_POLICY:-exact}
+      HEXB_LLM_CONTEXT_WINDOW: ${HEXB_LLM_CONTEXT_WINDOW:-16384}
+      SUMMARIZER_LAST_SEC_BYTES: 8192
+      SUMMARIZER_MAX_BP_BYTES: 4096
+      SUMMARIZER_MAX_QA_BYTES: 12288
+      SUMMARIZER_MAX_QA_SECTIONS: 3
+      ASSISTANT_SUMMARIZER_LAST_SEC_BYTES: 8192
+      ASSISTANT_SUMMARIZER_MAX_BP_BYTES: 4096
+      ASSISTANT_SUMMARIZER_MAX_QA_BYTES: 12288
+      ASSISTANT_SUMMARIZER_KEEP_QA_SECTIONS: 1
+      HEXB_HOST_SSH_HOST: ${HEXB_HOST_SSH_HOST:-host.docker.internal}
+      HEXB_HOST_SSH_PORT: ${HEXB_HOST_SSH_PORT:-22}
+      HEXB_HOST_SSH_USER: ${HEXB_HOST_SSH_USER:-kali_hex}
+      HEXB_HOST_SSH_KEY_PATH: /opt/hexbounty/ssh/id_ed25519
+      HEXB_HOST_SSH_KNOWN_HOSTS_PATH: /opt/hexbounty/ssh/known_hosts
+      HEXB_HOST_SSH_SHELL: ${HEXB_HOST_SSH_SHELL:-/usr/bin/zsh}
+      HEXB_HOST_SSH_START_DIR: ${HEXB_HOST_SSH_START_DIR:-/home/assessment-user}
+    volumes:
+      - type: bind
+        source: ${HEXB_HOST_SSH_KEY_FILE:-/home/assessment-user/.config/hexbounty/host-terminal/id_ed25519}
+        target: /opt/hexbounty/ssh/id_ed25519
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HEXB_HOST_SSH_KNOWN_HOSTS_FILE:-/home/assessment-user/.config/hexbounty/host-terminal/known_hosts}
+        target: /opt/hexbounty/ssh/known_hosts
+        read_only: true
+        bind:
+          create_host_path: false

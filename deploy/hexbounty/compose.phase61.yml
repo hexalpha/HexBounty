@@ -1,0 +1,4 @@
+# Development candidate only; existing rootless networks, TLS and volumes stay in place.
+services:
+  app:
+    image: local/hexbounty-candidate:phase61

@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/ffuf",
+  "arguments": [
+    "-V"
+  ],
+  "category": "Web security"
+}

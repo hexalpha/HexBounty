@@ -1,0 +1,4 @@
+# Context is the private compiled backend/frontend bundle, not the repository.
+FROM local/hexbounty-candidate:phase59
+COPY --chown=100:101 hexbounty /opt/hexbounty/bin/hexbounty
+COPY --chown=100:101 fe/ /opt/hexbounty/fe/

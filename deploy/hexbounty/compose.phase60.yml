@@ -1,0 +1,4 @@
+# Apply only to the rootless Phase 47 development candidate.
+services:
+  app:
+    image: local/hexbounty-candidate:phase60

@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+for arg in "$@"; do
+    case "$arg" in
+        -version|--version)
+            printf '%s\n' "HexBounty staging fixture adapter (not Nuclei)"
+            exit 0
+            ;;
+    esac
+done
+
+url=
+for arg in "$@"; do
+    case "$arg" in
+        http://*) url="$arg" ;;
+    esac
+done
+
+case "$url" in
+    http://mock-llm:8080|http://mock-llm:8080/)
+        url=http://mock-llm:8080
+        ;;
+    *)
+        printf '%s\n' "staging fixture refuses non-local target: $url" >&2
+        exit 64
+        ;;
+esac
+
+sleep 1
+response=$(wget -qO- --timeout=5 "$url/v1/models")
+printf '{"url":"%s/v1/models","status_code":200,"fixture_tool_adapter":true,"response":%s}\n' "$url" "$response"

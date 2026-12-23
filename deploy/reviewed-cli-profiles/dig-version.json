@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/dig",
+  "arguments": [
+    "-v"
+  ],
+  "category": "DNS"
+}

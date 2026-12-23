@@ -1,0 +1,228 @@
+name: hexbounty
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        PACKAGE_VER: ce
+        PACKAGE_REV: ${HEXB_PACKAGE_REV:-local}
+        PACKAGE_EDITION: ce
+    image: ${HEXB_APP_IMAGE:-hexbounty-app:local}
+    restart: unless-stopped
+    container_name: hexbounty-app
+    hostname: hexbounty-app
+    user: hexbounty:hexbounty
+    ports:
+      - 127.0.0.1:${HEXB_BACKEND_PORT:-8543}:8543
+    depends_on:
+      pgvector:
+        condition: service_healthy
+      docker-proxy:
+        condition: service_healthy
+      scraper:
+        condition: service_started
+    environment:
+      DEBUG: ${DEBUG:-false}
+      DATA_DIR: /opt/hexbounty/data
+      TENANT_ID: hexbounty
+      COOKIE_SIGNING_SALT: ${COOKIE_SIGNING_SALT:?set by init-env.sh or in deploy/hexbounty/.env}
+      PUBLIC_URL: https://127.0.0.1:${HEXB_BACKEND_PORT:-8543}
+      CORS_ORIGINS: https://127.0.0.1:${HEXB_BACKEND_PORT:-8543},https://localhost:${HEXB_BACKEND_PORT:-8543},http://127.0.0.1:${HEXB_FRONTEND_PORT:-5174},http://localhost:${HEXB_FRONTEND_PORT:-5174}
+      STATIC_DIR: /opt/hexbounty/fe
+      SERVER_PORT: 8543
+      SERVER_HOST: 0.0.0.0
+      SERVER_USE_SSL: "true"
+      SERVER_SSL_KEY: ssl/server.key
+      SERVER_SSL_CRT: ssl/server.crt
+      DATABASE_URL: postgres://${HEXB_POSTGRES_USER:?missing HEXB_POSTGRES_USER}:${HEXB_POSTGRES_PASSWORD:?missing HEXB_POSTGRES_PASSWORD}@pgvector:5432/${HEXB_POSTGRES_DB:?missing HEXB_POSTGRES_DB}?sslmode=disable
+      DATABASE_EXTENSIONS_SCHEMA: public
+      SCRAPER_PRIVATE_URL: https://${LOCAL_SCRAPER_USERNAME:?missing LOCAL_SCRAPER_USERNAME}:${LOCAL_SCRAPER_PASSWORD:?missing LOCAL_SCRAPER_PASSWORD}@scraper/
+      SCRAPER_PUBLIC_URL: ""
+      # Use the verified HexBounty bridge address explicitly. Docker's
+      # host-gateway alias can point at a different bridge than Ollama's bind.
+      OLLAMA_SERVER_URL: ${HEXB_OLLAMA_SERVER_URL:?set the verified host Ollama bridge URL}
+      OLLAMA_SERVER_MODEL: ${HEXB_OLLAMA_SERVER_MODEL:-hf.co/lyind/Qwen3-4B-Thinking-2507-heretic-Q4_K_M-GGUF:Q4_K_M}
+      OLLAMA_SERVER_API_KEY: ${HEXB_OLLAMA_SERVER_API_KEY:-}
+      OLLAMA_SERVER_PULL_MODELS_ENABLED: "false"
+      OLLAMA_SERVER_LOAD_MODELS_ENABLED: "true"
+      OLLAMA_KEY_PATH: /opt/hexbounty/ollama/id_ed25519
+      LLM_SERVER_URL: ""
+      LLM_SERVER_KEY: ""
+      LLM_SERVER_MODEL: ""
+      LLM_SERVER_CONFIG_PATH: ""
+      LLM_SERVER_PROVIDER: ""
+      LLM_FALLBACK_PROVIDER: ""
+      LLM_SERVER_PRESERVE_REASONING: ${LLM_SERVER_PRESERVE_REASONING:-false}
+      EMBEDDING_URL: ${EMBEDDING_URL:-}
+      EMBEDDING_KEY: ${EMBEDDING_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-none}
+      UPDATE_CHECK_INTERVAL: "0"
+      DOCKER_HOST: tcp://docker-proxy:2375
+      DOCKER_SOCKET: ""
+      DOCKER_INSIDE: "false"
+      DOCKER_NET_ADMIN: "false"
+      DOCKER_NETWORK: hexbounty-network
+      DOCKER_PUBLIC_IP: 127.0.0.1
+      DOCKER_PORTS_BASE: ${DOCKER_PORTS_BASE:-32000}
+      DOCKER_DEFAULT_IMAGE: ${DOCKER_DEFAULT_IMAGE:-alpine:3.20}
+      DOCKER_DEFAULT_IMAGE_FOR_PENTEST: ${DOCKER_DEFAULT_IMAGE_FOR_PENTEST:-alpine:3.20}
+      DOCKER_DEFAULT_IMAGE_FOR_TEST: ${DOCKER_DEFAULT_IMAGE_FOR_TEST:-alpine:3.20}
+      DOCKER_IMAGE_SELECTION_MODE: default
+      DOCKER_ALLOWED_IMAGES: ${DOCKER_ALLOWED_IMAGES:-alpine:3.20}
+      HEXB_TERMINAL_BACKEND: ${HEXB_TERMINAL_BACKEND:-docker}
+      HEXB_LLM_CONTEXT_WINDOW: ${HEXB_LLM_CONTEXT_WINDOW:-}
+      HEXB_HOST_SSH_HOST: ${HEXB_HOST_SSH_HOST:-host.docker.internal}
+      HEXB_HOST_SSH_PORT: ${HEXB_HOST_SSH_PORT:-22}
+      HEXB_HOST_SSH_USER: ${HEXB_HOST_SSH_USER:-kali_hex}
+      HEXB_HOST_SSH_KEY_PATH: ${HEXB_HOST_SSH_KEY_PATH:-/opt/hexbounty/ssh/id_ed25519}
+      HEXB_HOST_SSH_KNOWN_HOSTS_PATH: ${HEXB_HOST_SSH_KNOWN_HOSTS_PATH:-/opt/hexbounty/ssh/known_hosts}
+      HEXB_HOST_SSH_SHELL: ${HEXB_HOST_SSH_SHELL:-/usr/bin/zsh}
+      HEXB_HOST_SSH_START_DIR: ${HEXB_HOST_SSH_START_DIR:-/home/assessment-user}
+    volumes:
+      - hexbounty-app-data:/opt/hexbounty/data
+      - hexbounty-ssl:/opt/hexbounty/ssl
+      - hexbounty-ollama:/opt/hexbounty/ollama
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    logging:
+      options:
+        max-size: 50m
+        max-file: "7"
+    networks:
+      - hexbounty-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -qO /dev/null https://127.0.0.1:8543/api/v1/info || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  pgvector:
+    image: ${PGVECTOR_IMAGE:-vxcontrol/pgvector:latest}
+    restart: unless-stopped
+    container_name: hexbounty-pgvector
+    hostname: hexbounty-pgvector
+    environment:
+      POSTGRES_USER: ${HEXB_POSTGRES_USER:?missing HEXB_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${HEXB_POSTGRES_PASSWORD:?missing HEXB_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${HEXB_POSTGRES_DB:?missing HEXB_POSTGRES_DB}
+    volumes:
+      - hexbounty-postgres-data:/var/lib/postgresql/data
+    logging:
+      options:
+        max-size: 50m
+        max-file: "7"
+    networks:
+      - hexbounty-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  pgexporter:
+    image: ${PGEXPORTER_IMAGE:-quay.io/prometheuscommunity/postgres-exporter:v0.16.0}
+    restart: unless-stopped
+    container_name: hexbounty-pgexporter
+    hostname: hexbounty-pgexporter
+    depends_on:
+      pgvector:
+        condition: service_healthy
+    environment:
+      DATA_SOURCE_NAME: postgresql://${HEXB_POSTGRES_USER}:${HEXB_POSTGRES_PASSWORD}@pgvector:5432/${HEXB_POSTGRES_DB}?sslmode=disable
+    logging:
+      options:
+        max-size: 50m
+        max-file: "7"
+    networks:
+      - hexbounty-network
+
+  scraper:
+    image: ${SCRAPER_IMAGE:-vxcontrol/scraper:latest}
+    restart: unless-stopped
+    container_name: hexbounty-scraper
+    hostname: hexbounty-scraper
+    environment:
+      MAX_CONCURRENT_SESSIONS: ${LOCAL_SCRAPER_MAX_CONCURRENT_SESSIONS:-10}
+      USERNAME: ${LOCAL_SCRAPER_USERNAME:?missing LOCAL_SCRAPER_USERNAME}
+      PASSWORD: ${LOCAL_SCRAPER_PASSWORD:?missing LOCAL_SCRAPER_PASSWORD}
+    volumes:
+      - hexbounty-scraper-ssl:/usr/src/app/ssl
+    logging:
+      options:
+        max-size: 50m
+        max-file: "7"
+    networks:
+      - hexbounty-network
+    shm_size: 2g
+
+  # The app must inspect Docker during startup. This proxy exposes read-only
+  # daemon APIs and deliberately denies POST/DELETE, so dashboard validation
+  # cannot create, remove, or mutate host containers, networks, or volumes.
+  # Worker execution remains disabled until a separately authorized daemon is
+  # supplied and independently policy-tested.
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:0.3.0
+    restart: unless-stopped
+    container_name: hexbounty-docker-proxy
+    hostname: hexbounty-docker-proxy
+    environment:
+      PING: 1
+      VERSION: 1
+      INFO: 1
+      CONTAINERS: 1
+      IMAGES: 1
+      NETWORKS: 1
+      VOLUMES: 1
+      EVENTS: 1
+      POST: 1
+      DELETE: 1
+      EXEC: 1
+      BUILD: 0
+      COMMIT: 0
+      AUTH: 0
+      SECRETS: 0
+      SERVICES: 0
+      SWARM: 0
+      SYSTEM: 0
+      TASKS: 0
+      PLUGINS: 0
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - hexbounty-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2375/_ping >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  hexbounty-app-data:
+    name: hexbounty-app-data
+    driver: local
+  hexbounty-postgres-data:
+    name: hexbounty-postgres-data
+    driver: local
+  hexbounty-ssl:
+    name: hexbounty-ssl
+    driver: local
+  hexbounty-scraper-ssl:
+    name: hexbounty-scraper-ssl
+    driver: local
+  hexbounty-ollama:
+    name: hexbounty-ollama
+    driver: local
+
+networks:
+  hexbounty-network:
+    name: hexbounty-network
+    driver: bridge

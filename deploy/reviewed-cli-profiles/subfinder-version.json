@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/subfinder",
+  "arguments": [
+    "-version"
+  ],
+  "category": "DNS"
+}

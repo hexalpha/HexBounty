@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+for arg in "$@"; do
+    case "$arg" in
+        -version|--version)
+            printf '%s\n' "HexBounty staging fixture adapter (not subfinder)"
+            exit 0
+            ;;
+    esac
+done
+
+target=
+for arg in "$@"; do
+    case "$arg" in
+        -*)
+            ;;
+        *)
+            target="$arg"
+            ;;
+    esac
+done
+
+if [ "$target" != "mock-llm" ]; then
+    printf '%s\n' "staging fixture refuses non-local target: $target" >&2
+    exit 64
+fi
+
+if [ ! -e /tmp/hexbounty-staging-subfinder-retry ]; then
+    : > /tmp/hexbounty-staging-subfinder-retry
+    printf '%s\n' "controlled transient fixture failure" >&2
+    exit 75
+fi
+
+response=$(wget -qO- --timeout=5 http://mock-llm:8080/v1/models)
+printf '{"host":"%s","fixture_tool_adapter":true,"response":%s}\n' "$target" "$response"

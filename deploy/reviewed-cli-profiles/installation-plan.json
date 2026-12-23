@@ -1,0 +1,95 @@
+{
+  "metadataProfiles": 13,
+  "files": [
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/nuclei-version.json",
+      "target": "/etc/hexbounty-ai/profiles/nuclei-version.json",
+      "sha256": "8487723232a3dd72b25ccff40662af7273c95f3a6c6bba9485473fa1a6a75faf",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/subfinder-version.json",
+      "target": "/etc/hexbounty-ai/profiles/subfinder-version.json",
+      "sha256": "0f0f9b3dca74d4bbfc313bf43cb12ddd99b2781b54d0a5c77723fbfef03841ca",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/whois-version.json",
+      "target": "/etc/hexbounty-ai/profiles/whois-version.json",
+      "sha256": "f40958012ddc8ad1e748499a1677342dd3b611761090211b4de9eb076151aad4",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/ffuf-version.json",
+      "target": "/etc/hexbounty-ai/profiles/ffuf-version.json",
+      "sha256": "661cab6bf160ac4c3ebb6e88cfe0e48f016a372102669833a1fe0212cc291605",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/gobuster-version.json",
+      "target": "/etc/hexbounty-ai/profiles/gobuster-version.json",
+      "sha256": "b918f3210edd6ba4c88aecc72e426c1ff3a5e8db7ffc5c02d441341f12703514",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/feroxbuster-version.json",
+      "target": "/etc/hexbounty-ai/profiles/feroxbuster-version.json",
+      "sha256": "6a0b6f376d03736cd0196247070f44ec87f617ea5fb52b54c4ce1c9e88d7860e",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/nikto-version.json",
+      "target": "/etc/hexbounty-ai/profiles/nikto-version.json",
+      "sha256": "c200924266b4eeffcd4c10f46cc204e53b389845c9264b679bb23a622e2bc9c3",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/whatweb-version.json",
+      "target": "/etc/hexbounty-ai/profiles/whatweb-version.json",
+      "sha256": "c9b759306c759b584016fd6c779494b017846ef14c595d2c3e8fb5726de17798",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/wafw00f-version.json",
+      "target": "/etc/hexbounty-ai/profiles/wafw00f-version.json",
+      "sha256": "33bafcc7dc260850cf282342fe87bd0578c7b92343aa926ed23d7aba9d73295d",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/sslscan-version.json",
+      "target": "/etc/hexbounty-ai/profiles/sslscan-version.json",
+      "sha256": "e2c217eedd4fc7150c76430528767e8c9f1df7670035c62453046ccc3189afd0",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/testssl-version.json",
+      "target": "/etc/hexbounty-ai/profiles/testssl-version.json",
+      "sha256": "23334a54a0642e0178ef8b1657fbd542c1805e71d36ebed006a15eae973f15bd",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/tcpdump-version.json",
+      "target": "/etc/hexbounty-ai/profiles/tcpdump-version.json",
+      "sha256": "c0d3113384e207fd379c13ae4369ca1723b5cf3d99ebf865e6842b6f5a80f075",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/deploy/reviewed-cli-profiles/wireshark-version.json",
+      "target": "/etc/hexbounty-ai/profiles/wireshark-version.json",
+      "sha256": "4e7f5d78837aa8a9bc891a548dd67ae19bf10e59ab71639a420f9e0b0cbebec1",
+      "previousSha256": null
+    },
+    {
+      "source": "/path/to/HexBounty/integrations/hexbounty-kali-host-agent/cli_guard.py",
+      "target": "/opt/hexbounty-ai/cli_guard.py",
+      "sha256": "03f19a8488ca95ff78ed903aa3d24e142c5261379c53659ffc14f4e816f1df19",
+      "previousSha256": "399846ad06637fc7077e162b4f17983328bb00415496d7261cb9b0408104e0b3"
+    },
+    {
+      "source": "/path/to/HexBounty/integrations/hexbounty-kali-host-agent/terminal_guard.py",
+      "target": "/opt/hexbounty-ai/terminal_guard.py",
+      "sha256": "42e10996188212b08188547a18cdc06f54e7b017f86f58193e59a09036b0ae75",
+      "previousSha256": "98fd7917e54de449fe863a756ea6858ed648558828e07e96e3193de442c58398"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Apply after compose.phase47.yml. Existing TLS/credentials/networks are preserved.
+services:
+  app:
+    image: local/hexbounty-candidate:phase59

@@ -1,0 +1,16 @@
+id: hexbounty-http-observation
+info:
+  name: HTTP response observation (not a vulnerability)
+  author: hexbounty
+  severity: info
+  description: One GET of the explicitly approved HTTP root; no exploit or credential payload.
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    redirects: false
+    max-redirects: 0
+    matchers:
+      - type: status
+        status:
+          - 200

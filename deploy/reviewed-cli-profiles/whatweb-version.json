@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/whatweb",
+  "arguments": [
+    "--version"
+  ],
+  "category": "Reconnaissance"
+}

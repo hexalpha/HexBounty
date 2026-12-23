@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/nikto",
+  "arguments": [
+    "-Version"
+  ],
+  "category": "Web security"
+}

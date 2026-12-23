@@ -1,0 +1,47 @@
+{
+  "capability": "CAP_NET_RAW",
+  "operations": [
+    "loopback-icmp-v1"
+  ],
+  "resourceLimit": {
+    "interface": "lo",
+    "target": "127.0.0.1",
+    "packets": 1,
+    "timeoutSeconds": 2,
+    "approvalTTLSeconds": 60
+  },
+  "mainWorkerAndSudoersUnchanged": true,
+  "installerSha256": "78174b30e57354dc2af5556fe9cbee2643b3529a3d952f13ae19ad28dc09f40d",
+  "files": [
+    {
+      "source": "integrations/hexbounty-privileged-broker/broker.py",
+      "target": "/opt/hexbounty-privileged/broker.py",
+      "mode": "0o644",
+      "sha256": "8154159b80c3432c090e51dd85afa9f8af595d33cf460a906a37f19b458c8c56"
+    },
+    {
+      "source": "deploy/kali-execution/hexbounty-privileged.service",
+      "target": "/etc/systemd/system/hexbounty-privileged.service",
+      "mode": "0o644",
+      "sha256": "bade0f2848786fd03dd47e9a788f185ed976c8ffd92de198b17c90d40fd93473"
+    },
+    {
+      "source": "deploy/kali-execution/hexbounty-privileged.socket",
+      "target": "/etc/systemd/system/hexbounty-privileged.socket",
+      "mode": "0o644",
+      "sha256": "b53e3fa49bd10d195209016ffc054dadc189ed9fcc7c9987663071738026f480"
+    },
+    {
+      "source": "deploy/kali-execution/hexbounty-privileged.tmpfiles",
+      "target": "/etc/tmpfiles.d/hexbounty-privileged.conf",
+      "mode": "0o644",
+      "sha256": "a446d560bee7324a0726f1e9ad1b3e2081c8b378a1d8924b8d276fcfd6487355"
+    },
+    {
+      "source": "deploy/kali-execution/privileged-policy.json",
+      "target": "/etc/hexbounty-privileged/policy.json",
+      "mode": "0o600",
+      "sha256": "646db1c5281b22dc4c033c5e3cef4de44717db97ba1d227745ef31f2725e53bd"
+    }
+  ]
+}

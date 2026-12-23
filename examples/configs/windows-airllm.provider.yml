@@ -1,0 +1,40 @@
+# Local Windows AirLLM; all roles must use the same installed model.
+simple:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+simple_json:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+primary_agent:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+assistant:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+generator:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+refiner:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+adviser:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+reflector:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+searcher:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+enricher:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+coder:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+installer:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512
+pentester:
+  model: "heretic-org/Qwen3-4B-Instruct-2507-heretic"
+  max_tokens: 512

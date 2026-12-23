@@ -1,0 +1,16 @@
+{
+  "ports": {
+    "dvwa": "127.0.0.1:32770",
+    "webgoat": "127.0.0.1:32771"
+  },
+  "images": {
+    "nginx": "nginx@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11",
+    "dvwa": "ghcr.io/digininja/dvwa@sha256:8029450682bd70e2e8cd1ffe8e46dd1885ff2a913296091cebfa8ba0a7d36498",
+    "db": "mariadb@sha256:d769e37960821dfdcf096954f6e7ac89f747e116c1bba98e48edd265dfc7deae",
+    "webgoat": "local/hexbounty-owned-webgoat:v9-health"
+  },
+  "appEgress": "internal networks only",
+  "ingress": "loopback edge only",
+  "hostDataMounted": false,
+  "dataReset": false
+}

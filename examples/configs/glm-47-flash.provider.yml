@@ -1,0 +1,38 @@
+simple:
+  model: "glm-47-flash"
+
+simple_json:
+  model: "glm-47-flash"
+
+primary_agent:
+  model: "glm-47-flash"
+
+assistant:
+  model: "glm-47-flash"
+
+generator:
+  model: "glm-47-flash"
+
+refiner:
+  model: "glm-47-flash"
+
+adviser:
+  model: "glm-47-flash"
+
+reflector:
+  model: "glm-47-flash"
+
+searcher:
+  model: "glm-47-flash"
+
+enricher:
+  model: "glm-47-flash"
+
+coder:
+  model: "glm-47-flash"
+
+installer:
+  model: "glm-47-flash"
+
+pentester:
+  model: "glm-47-flash"

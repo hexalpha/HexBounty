@@ -1,0 +1,2 @@
+FROM local/hexbounty-candidate:unified-local
+COPY --chown=100:101 fe/ /opt/hexbounty/fe/

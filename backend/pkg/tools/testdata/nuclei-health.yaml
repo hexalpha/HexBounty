@@ -1,0 +1,15 @@
+id: hexbounty-health
+
+info:
+  name: HexBounty local health check
+  author: HexBounty
+  severity: info
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers:
+      - type: status
+        status:
+          - 200

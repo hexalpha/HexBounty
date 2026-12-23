@@ -1,0 +1,138 @@
+name: hexbounty-phase47-candidate
+
+services:
+  app:
+    image: ${HEXB_APP_IMAGE:-local/hexbounty-candidate:phase58}
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        PACKAGE_VER: ce
+        PACKAGE_REV: ${HEXB_PACKAGE_REV:-phase48-local}
+        PACKAGE_EDITION: ce
+        SOURCE_HASH: ${HEXB_SOURCE_HASH:-unrecorded}
+    container_name: hexbounty-phase47-app-phase48
+    hostname: hexbounty-phase47-app-phase48
+    restart: unless-stopped
+    env_file:
+      - /path/to/local-hexbounty-state/phase47/app.runtime.env
+    volumes:
+      - /path/to/local-hexbounty-state/phase47/lab-ca.crt:/opt/hexbounty/ssl/service_ca.crt:ro
+      - /path/to/local-hexbounty-state/kali-mcp/run:/run/hexbounty-kali:ro
+      - kali_mcp_client:/run/hexbounty-kali-client:ro
+    environment:
+      HEXB_KALI_MCP_URL: https://127.0.0.1
+      HEXB_KALI_MCP_SOCKET: /run/hexbounty-kali/agent.sock
+      HEXB_KALI_MCP_CA_FILE: /run/hexbounty-kali-client/ca.crt
+      HEXB_KALI_MCP_TOKEN_FILE: /run/hexbounty-kali-client/token
+      HEXB_OLLAMA_VIA_KALI_MCP: "true"
+      DOCKER_HOST: tcp://docker-api-proxy:2375
+      DOCKER_SOCKET: ""
+      DOCKER_INSIDE: "false"
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8543"
+      SERVER_USE_SSL: "false"
+      DOCKER_NETWORK: hexbounty-phase47-lab-20261107
+      HEXB_DEV_CANDIDATE: "true"
+      HEXB_DEV_AUTO_LOGIN_PROXY_IP: 10.247.48.6
+      HEXB_DEV_AUTO_LOGIN_ORIGINS: http://127.0.0.1:8548,https://127.0.0.1:8547
+    expose:
+      - "8543"
+    depends_on:
+      docker-api-proxy:
+        condition: service_healthy
+    networks:
+      lab:
+        aliases:
+          - app
+      docker_api: {}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8543/api/v1/info"]
+      interval: 10s
+      timeout: 3s
+      start_period: 65s
+      retries: 3
+    mem_limit: 4g
+    cpus: 2.0
+    pids_limit: 2048
+
+  docker-api-proxy:
+    image: local/hexbounty-docker-api-proxy:phase48
+    build:
+      context: ./phase47-docker-proxy
+    container_name: hexbounty-phase47-docker-api-proxy
+    hostname: docker-api-proxy
+    restart: unless-stopped
+    user: "0:0"
+    environment:
+      DOCKER_SOCKET_PATH: /var/run/docker.sock
+      DOCKER_ALLOWED_APP: hexbounty-phase47-app-phase48
+      DOCKER_ALLOWED_NETWORK: hexbounty-phase47-lab-20261107
+    volumes:
+      - /run/user/1000/docker.sock:/var/run/docker.sock:ro
+    expose:
+      - "2375"
+    networks:
+      - docker_api
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:2375/_ping', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 32
+
+  access-proxy:
+    image: nginx:alpine
+    container_name: hexbounty-phase47-access-proxy
+    hostname: hexbounty-phase47-access-proxy
+    restart: unless-stopped
+    user: "101:101"
+    ports:
+      - 127.0.0.1:8548:8080
+      - 127.0.0.1:8547:8443
+    volumes:
+      - /path/to/local-hexbounty-state/phase47/proxy.conf:/etc/nginx/nginx.conf:ro
+      - /path/to/local-hexbounty-state/phase47/app.crt:/certs/app.crt:ro
+      - /path/to/local-hexbounty-state/phase47/app.key:/certs/app.key:ro
+      - /path/to/local-hexbounty-state/phase47/lab-ca.crt:/certs/lab-ca.crt:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 64
+    networks:
+      access: {}
+      lab:
+        aliases:
+          - phase47-app
+        ipv4_address: 10.247.48.6
+
+networks:
+  lab:
+    name: hexbounty-phase47-lab-20261107
+    external: true
+  access:
+    name: hexbounty-phase47-access-20261107
+    external: true
+  docker_api:
+    name: hexbounty-phase47-docker-api
+    internal: true
+
+volumes:
+  kali_mcp_client:
+    name: hexbounty-phase58-mcp-client
+    external: true

@@ -1,0 +1,57 @@
+name: hexbounty-owned-juice-shop
+services:
+  juice-shop:
+    image: bkimminich/juice-shop@sha256:${JUICE_SHOP_DIGEST:?operator must pin reviewed image digest}
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, "require('http').get('http://127.0.0.1:3000/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [application]
+    volumes:
+      - training-data:/juice-shop/data
+      - training-logs:/juice-shop/logs
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 128
+  edge:
+    image: nginxinc/nginx-unprivileged@sha256:${NGINX_DIGEST:?operator must pin reviewed image digest}
+    user: '101:101'
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - '${TARGET_BIND_IP:?exact owned private VPN-reachable address required}:8080:8080'
+      - '${TARGET_BIND_IP:?exact owned private VPN-reachable address required}:8443:8443'
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - target-tls:/tls:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    healthcheck:
+      test: [CMD, nginx, -t]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      juice-shop:
+        condition: service_healthy
+    networks: [application, edge]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+networks:
+  application:
+    internal: true
+  edge: {}
+volumes:
+  training-data: {}
+  training-logs: {}
+  target-tls:
+    external: true
+    name: hexbounty-owned-juice-shop-tls

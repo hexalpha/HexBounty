@@ -1,0 +1,19 @@
+[Unit]
+Description=HexBounty authenticated local Kali MCP adapters
+After=network.target
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /path/to/HexBounty/integrations/hexbounty-kali-host-agent/transport.py --unix-socket /path/to/local-hexbounty-state/kali-mcp/run/agent.sock --shared-socket --lab-registry /path/to/hexbounty-state/kali-host-agent/labs/registry.sqlite --cert /path/to/hexbounty-state/kali-host-agent/server.crt --key /path/to/hexbounty-state/kali-host-agent/server.key --token /path/to/hexbounty-state/kali-host-agent/token --audit /path/to/hexbounty-state/kali-host-agent/audit.jsonl
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/path/to/hexbounty-state/kali-host-agent/audit.jsonl /path/to/local-hexbounty-state/kali-mcp/run /path/to/hexbounty-state/kali-host-agent/labs
+UMask=0077
+MemoryMax=512M
+CPUQuota=200%
+TasksMax=128
+[Install]
+WantedBy=default.target

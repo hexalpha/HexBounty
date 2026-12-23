@@ -1,0 +1,4 @@
+# Apply after compose.phase47.yml; the explicit image prevents legacy .env overrides.
+services:
+  app:
+    image: local/hexbounty-candidate:phase58

@@ -1,0 +1,106 @@
+services:
+  hexbounty:
+    image: local/hexbounty-candidate:staging
+    container_name: hexbounty-staging-app
+    networks:
+      - hexbounty-network
+      - observability-network
+      - langfuse-network
+      - staging-ingress
+    environment:
+      - TENANT_ID=hexstaging
+      - DOCKER_PORTS_BASE=32000
+      - PATH=/opt/hexbounty/staging-tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - DOCKER_HOST=tcp://hexbounty-staging-docker:2375
+      - HEXBOUNTY_DOCKER_SOCKET=/dev/null
+      - HEXBOUNTY_DOCKER_CERT_PATH=/tmp/hexbounty-staging-docker-cert
+      - UPDATE_SERVER_HOST=localhost:9
+      - SUPPORT_SERVER_HOST=localhost:9
+    volumes:
+      - /dev/null:/var/run/docker.sock:ro
+      - /tmp/hexbounty-staging-tls:/opt/hexbounty/ssl:ro
+      - ${HEXB_STAGING_FIXTURES:-./hexbounty-staging-fixtures}:/opt/hexbounty/staging-tools:ro
+
+  docker-fixture:
+    image: node:24-alpine
+    container_name: hexbounty-staging-docker
+    command:
+      - node
+      - -e
+      - |
+        const http = require("node:http");
+        const server = http.createServer((req, res) => {
+          const path = req.url.replace(/^\/v[0-9.]+/, "");
+          res.setHeader("Content-Type", "application/json");
+          if (path === "/_ping") {
+            res.setHeader("API-Version", "1.45");
+            res.end("OK");
+          } else if (path === "/version") {
+            res.end(JSON.stringify({ Version: "26.0.0", ApiVersion: "1.45", MinAPIVersion: "1.24", GitCommit: "fixture", GoVersion: "go1.26", Os: "linux", Arch: "amd64" }));
+          } else if (path === "/info") {
+            res.end(JSON.stringify({ ID: "hexbounty-staging-docker-fixture", Name: "hexbounty-staging-docker-fixture", Architecture: "x86_64", ServerVersion: "26.0.0", Driver: "overlay2", Containers: 0, Images: 0 }));
+          } else if (path.startsWith("/networks/") && req.method === "GET") {
+            res.statusCode = 404;
+            res.end(JSON.stringify({ message: "network not found" }));
+          } else if (path === "/networks/create" && req.method === "POST") {
+            res.statusCode = 201;
+            res.end(JSON.stringify({ Id: "hexbounty-staging-fixture-network", Warning: "" }));
+          } else if (path === "/containers/json" && req.method === "GET") {
+            res.end("[]");
+          } else {
+            res.statusCode = 404;
+            res.end(JSON.stringify({ message: "fixture endpoint not implemented" }));
+          }
+        });
+        server.listen(2375, "0.0.0.0");
+    networks:
+      - hexbounty-network
+
+  pgvector:
+    container_name: hexbounty-staging-db
+
+  mock-llm:
+    container_name: hexbounty-staging-llm
+
+  hexbounty-lab:
+    image: node:24-alpine
+    container_name: hexbounty-staging-lab
+    command:
+      - node
+      - -e
+      - |
+        const http = require("node:http");
+        const server = http.createServer((req, res) => {
+          if (req.url !== "/" && req.url !== "/health") {
+            res.writeHead(404);
+            res.end();
+            return;
+          }
+          const body = "HexBounty owned staging lab; informational response only.\n";
+          res.writeHead(200, {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Content-Length": Buffer.byteLength(body),
+            "Server": "HexBounty-Lab/1.0",
+            "X-Lab-Mode": "informational-only"
+          });
+          res.end(body);
+        });
+        server.listen(18080, "0.0.0.0");
+    networks:
+      - hexbounty-network
+
+networks:
+  hexbounty-network:
+    name: hexbounty-staging-network
+    internal: true
+  observability-network:
+    name: hexbounty-staging-observability
+    internal: true
+  langfuse-network:
+    name: hexbounty-staging-langfuse
+    internal: true
+  staging-ingress:
+    name: hexbounty-staging-ingress
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

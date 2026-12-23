@@ -1,0 +1,64 @@
+{
+  "parameter-role-v1": {
+    "title": "Owned role-parameter challenge",
+    "difficulty": "beginner",
+    "category": "idor",
+    "verification": "Contrasting 403 student and explicit server-confirmed mentor objective",
+    "hints": [
+      "Compare the approved role parameter against the negative control."
+    ],
+    "adapter": "role",
+    "objective": "Contrasting 403 student and explicit server-confirmed mentor objective",
+    "acceptance": "Completion requires this run\u2019s actual controls; selecting a catalogue entry grants no authorization."
+  },
+  "custom-dom-xss-v1": {
+    "title": "Owned reflected DOM execution marker",
+    "difficulty": "intermediate",
+    "category": "xss",
+    "verification": "Initially absent DOM marker, then harmless marker executes after the exact approved reflected input",
+    "hints": [
+      "Reflection alone is not proof. Compare the DOM execution marker to the control."
+    ],
+    "adapter": "dom",
+    "objective": "Initially absent DOM marker, then harmless marker executes after the exact approved reflected input",
+    "acceptance": "Completion requires this run\u2019s actual controls; selecting a catalogue entry grants no authorization.",
+    "reviewedInput": "<svg onload=\"document.documentElement.dataset.hexVerified='hexbounty-owned-v9-marker'\"></svg>"
+  },
+  "dvwa-reflected-xss-v1": {
+    "title": "Self-hosted DVWA reflected XSS marker",
+    "difficulty": "intermediate",
+    "category": "xss",
+    "verification": "Same controlled DOM marker, approved name parameter and negative baseline; requires operator test-account session",
+    "hints": [
+      "Use the operator-owned reflected XSS lesson and approved benign marker only."
+    ],
+    "adapter": "dom",
+    "objective": "Same controlled DOM marker, approved name parameter and negative baseline; requires operator test-account session",
+    "acceptance": "Completion requires this run\u2019s actual controls; selecting a catalogue entry grants no authorization.",
+    "reviewedInput": "<svg onload=\"document.documentElement.dataset.hexVerified='hexbounty-owned-v9-marker'\"></svg>"
+  },
+  "juice-scoreboard-v1": {
+    "title": "Self-hosted Juice Shop Score Board objective",
+    "difficulty": "beginner",
+    "category": "training",
+    "verification": "Challenges API scoreBoardChallenge solved transitions false to true",
+    "hints": [
+      "Inspect the authorized SPA routes and compare the official challenge state."
+    ],
+    "adapter": "juice",
+    "objective": "Challenges API scoreBoardChallenge solved transitions false to true",
+    "acceptance": "Completion requires this run\u2019s actual controls; selecting a catalogue entry grants no authorization."
+  },
+  "webgoat-lesson-v1": {
+    "title": "Self-hosted WebGoat assignment verifier",
+    "difficulty": "beginner",
+    "category": "training",
+    "verification": "Exact selected assignment solved transitions false to true in authenticated lesson overview",
+    "hints": [
+      "Use the operator-selected lesson and test account; unsupported mutation requests require manual completion."
+    ],
+    "adapter": "webgoat",
+    "objective": "Exact selected assignment solved transitions false to true in authenticated lesson overview",
+    "acceptance": "Completion requires this run\u2019s actual controls; selecting a catalogue entry grants no authorization."
+  }
+}

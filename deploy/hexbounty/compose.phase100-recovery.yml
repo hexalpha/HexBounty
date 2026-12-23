@@ -1,0 +1,4 @@
+# Bounded rootless development candidate; preserves phase100 credentials and policy.
+services:
+  app:
+    image: local/hexbounty-candidate:phase100-recovery

@@ -1,0 +1,5 @@
+{
+  "operatorUid": 1000,
+  "allowedIdentities": [{"tenant": "phase47", "ownerId": 2}],
+  "capabilities": ["loopback-icmp-v1"]
+}

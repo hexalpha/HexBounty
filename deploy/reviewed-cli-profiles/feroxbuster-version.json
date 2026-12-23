@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/feroxbuster",
+  "arguments": [
+    "--version"
+  ],
+  "category": "Web security"
+}

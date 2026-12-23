@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/wireshark",
+  "arguments": [
+    "--version"
+  ],
+  "category": "Traffic analysis"
+}

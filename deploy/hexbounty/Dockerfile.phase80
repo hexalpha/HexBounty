@@ -1,0 +1,4 @@
+# Existing rootless development runtime; preserve all Phase 7.0 integrations.
+FROM local/hexbounty-candidate:phase70
+COPY --chown=100:101 hexbounty /opt/hexbounty/bin/hexbounty
+COPY --chown=100:101 fe/ /opt/hexbounty/fe/

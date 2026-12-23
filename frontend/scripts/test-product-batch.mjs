@@ -1,0 +1,8 @@
+import { spawn } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+const root=path.resolve(new URL('..',import.meta.url).pathname),dest=process.env.HEXB_TEST_EVIDENCE||path.join(root,'../docs/chat-work-transformation');
+const index=Number(process.argv[2]);if(![0,1].includes(index))throw Error('Use batch 0 or 1');const files=[];
+async function walk(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const f=path.join(dir,entry.name);if(entry.isDirectory())await walk(f);else if(/\.(test|spec)\.tsx?$/.test(f)&&(f.startsWith(root+'/src/')||f.endsWith('.unit.test.ts')))files.push(f)}}
+await walk(root+'/src');await walk(root+'/e2e');files.sort();const selected=files.filter((_,i)=>i%2===index),report=dest+'/frontend-batch-'+index+'.json';
+const child=spawn(process.execPath,[root+'/node_modules/vitest/vitest.mjs','run','--maxWorkers=1','--reporter=json','--outputFile='+report,...selected],{cwd:root,stdio:'inherit'});const code=await new Promise(resolve=>child.on('exit',(c,s)=>resolve(s?1:c??1)));if(code!==0)process.exit(code);const data=JSON.parse(await readFile(report,'utf8'));const seen=new Set(data.testResults.map(s=>path.resolve(s.name)));if(!data.success||data.numFailedTests||selected.some(f=>!seen.has(f)))throw Error('Incomplete/failed batch');const receipt={batch:index,manifestFiles:files.length,expectedFiles:selected.length,files:seen.size,passed:data.numPassedTests,failed:data.numFailedTests,skipped:data.numPendingTests,report};await writeFile(dest+'/frontend-batch-'+index+'-receipt.json',JSON.stringify(receipt,null,2));console.log(JSON.stringify(receipt));

@@ -1,0 +1,3 @@
+# Existing accepted UI/assets and rootless runtime; tested backend fixes only.
+FROM local/hexbounty-candidate:release
+COPY --chown=100:101 hexbounty /opt/hexbounty/bin/hexbounty

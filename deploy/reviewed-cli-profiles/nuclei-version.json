@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/nuclei",
+  "arguments": [
+    "-version"
+  ],
+  "category": "Web security"
+}

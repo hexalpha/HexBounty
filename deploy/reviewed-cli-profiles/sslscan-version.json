@@ -1,0 +1,7 @@
+{
+  "executable": "/usr/bin/sslscan",
+  "arguments": [
+    "--version"
+  ],
+  "category": "Web security"
+}

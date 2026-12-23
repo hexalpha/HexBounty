@@ -1,0 +1,19 @@
+{
+  "platform": "OWNED_REMOTE_LAB",
+  "machine": "",
+  "targetIp": "",
+  "targetDomain": "",
+  "ports": [],
+  "paths": ["/"],
+  "startsAt": 0,
+  "expiresAt": 0,
+  "vpnInterface": "",
+  "permissionReference": "",
+  "declaration": "",
+  "assignmentConfirmed": false,
+  "aiAuthorized": false,
+  "providerRulesConfirmed": false,
+  "passiveSourcesConfirmed": false,
+  "methods": ["lab_curl"],
+  "maxOperations": 4
+}

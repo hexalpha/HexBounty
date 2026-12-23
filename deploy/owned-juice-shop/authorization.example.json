@@ -1,0 +1,22 @@
+{
+  "provider": "aws-ec2",
+  "provider_policy_url": "https://aws.amazon.com/security/penetration-testing/",
+  "policy_reviewed_at": "",
+  "provider_account_reference": "",
+  "resource_reference": "",
+  "ownership_evidence_reference": "",
+  "operator_approval_reference": "",
+  "deployment_authorized": false,
+  "testing_authorized": false,
+  "notification_required": null,
+  "notification_or_approval_reference": "",
+  "target_ip": "",
+  "target_domain": "",
+  "tester_source_cidr": "",
+  "starts_at": "",
+  "expires_at": "",
+  "ports": [8080, 8443],
+  "operations": ["bounded-nmap", "curl-root", "openssl-certificate", "reviewed-nuclei-http"],
+  "includes_c2": false,
+  "includes_stress_or_destructive_testing": false
+}
